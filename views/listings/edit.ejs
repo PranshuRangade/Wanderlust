@@ -24,6 +24,16 @@
             <%=listing.description%></textarea>
             <div class="invalid-feedback">Please enter a short description</div>
         </div>
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select id="category" name="listing[category]" class="form-select" required>
+              <% const selectedListingCategory = listing.category || "Rooms"; %>
+              <% for (const category of listingCategories) { %>
+                <option value="<%=category%>" <%=selectedListingCategory === category ? "selected" : ""%>><%=category%></option>
+              <% } %>
+            </select>
+            <div class="invalid-feedback">Please select a category</div>
+        </div>
 
           <div class="mb-3">
             Original Listing Image <br>

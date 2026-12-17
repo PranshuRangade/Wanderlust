@@ -22,13 +22,60 @@
   }
 
   .height{
-    height: 4.5rem;
+    min-height: 4.5rem;
+    height: auto;
   }
 
+  .navbar-search {
+    flex: 1 1 26rem;
+    min-width: 0;
+    max-width: 34rem;
+  }
 
+  .navbar-search form {
+    width: 100%;
+  }
+
+  .navbar-search .search-inp {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .navbar-actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+  }
+
+  .navbar-actions .nav-link {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1199.98px) {
+    .navbar-collapse {
+      padding: 0.5rem 0;
+      background: #ffffff;
+    }
+
+    .navbar-search {
+      max-width: none;
+      margin: 0.5rem 0;
+    }
+
+    .navbar-actions {
+      margin-left: 0 !important;
+    }
+
+    .navbar-actions .nav-link {
+      white-space: normal;
+    }
+  }
 </style>
 
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top height">
+<% const currentUser = typeof currUser === "undefined" ? null : currUser; %>
+
+<nav class="navbar navbar-expand-xl bg-body-light border-bottom sticky-top height">
   <div class="container-fluid">
     <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
     <button 
@@ -44,21 +91,22 @@
         <a class="nav-link" href="/listings">Explore</a>
       </div>
 
-    <div class="navbar-nav ms-auto">
-      <form class="d-flex" role="search">
-      <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations"/>
+    <div class="navbar-nav navbar-search ms-auto">
+      <form class="d-flex" role="search" action="/listings" method="GET">
+      <input class="form-control me-2 search-inp" type="search" name="search" value="<%= typeof searchTerm === 'undefined' ? '' : searchTerm %>" placeholder="Search destinations"/>
+      <input type="hidden" name="category" value="<%= typeof selectedCategory === 'undefined' ? 'Trending' : selectedCategory %>">
       <button class="btn search-btn" type="submit">
        <i class="fa-solid fa-magnifying-glass"></i>Search</button>
     </form>
     </div>
 
-       <div class="navbar-nav ms-auto">
+       <div class="navbar-nav navbar-actions ms-auto">
         <a class="nav-link" href="/listings/new">Airbnb your home</a>
-       <% if(!currUser){ %>
+       <% if(!currentUser){ %>
         <a class="nav-link" href="/signup"><b>Sign up</b></a>
         <a class="nav-link" href="/login"><b>Log in</b></a>
        <% } %>
-       <% if(currUser){ %>
+       <% if(currentUser){ %>
         <a class="nav-link" href="/logout"><b>Log out</b></a>
        <% } %>
       </div>

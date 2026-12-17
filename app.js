@@ -4,6 +4,9 @@ require('dotenv').config();
 
 const express=require("express");
 const app=express();
+app.locals.success=[];
+app.locals.error=[];
+app.locals.currUser=null;
 const mongoose=require("mongoose");
 const path=require("path");
 const methodOverride=require("method-override");
@@ -21,6 +24,10 @@ const reviewRouter=require("./routes/review.js");
 const userRouter=require("./routes/user.js");
 
 const dbUrl=process.env.ATLASDB_URL;
+const sessionSecret=process.env.SECRET;
+if (!sessionSecret) {
+    throw new Error("Missing SECRET in environment configuration");
+}
 
 main()
 .then(()=>{
@@ -44,18 +51,18 @@ app.use(express.static(path.join(__dirname,"/public")));
 const store= MongoStore.create({
     mongoUrl:dbUrl,
     crypto:{
-        secret: process.env.SECRET,
+        secret: sessionSecret,
     },
     touchAfter:24*3600,
 });
 
-store.on("error",()=>{
-    console.log("ERROR in MONGO SESSION STORE",err);
+store.on("error",(err)=>{
+    console.error("ERROR in MONGO SESSION STORE",err);
 });
 
 const sessionOptions={
     store,
-    secret:process.env.SECRET,
+    secret:sessionSecret,
     resave:false,
     saveUninitialized:true,
     cookie:{
@@ -84,6 +91,10 @@ app.use((req,res,next)=>{
     res.locals.error=req.flash("error");
     res.locals.currUser=req.user;
     next();
+});
+
+app.get("/",(req,res)=>{
+    res.redirect("/listings");
 });
 
 // app.get("/demouser",async(req,res)=>{

@@ -1,6 +1,8 @@
-<% if(success && success.length) { %>
+<% const successMessages = typeof success === "undefined" ? [] : success; %>
+<% const errorMessages = typeof error === "undefined" ? [] : error; %>
+<% if(successMessages.length) { %>
 <div  class="alert alert-success alert-dismissible fade show col-6 offset-3" role="alert" >
-    <%= success %>
+    <%= successMessages %>
      <button
       type="button" 
       class="btn-close" 
@@ -8,9 +10,9 @@
       aria-label="Close">
     </button>
 </div>
-<% } %> <% if(error && error.length) { %>
+<% } %> <% if(errorMessages.length) { %>
 <div  class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert" >
-    <%= error %>
+    <%= errorMessages %>
      <button
       type="button" 
       class="btn-close" 

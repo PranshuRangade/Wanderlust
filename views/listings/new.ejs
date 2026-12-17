@@ -34,6 +34,16 @@
             <div class="invalid-feedback">Please enter a short description</div>
         </div>
         <div class="mb-3">
+          <label for="category" class="form-label">Category</label>
+          <select id="category" name="listing[category]" class="form-select" required>
+            <option value="" selected disabled>Choose a category</option>
+            <% for (const category of listingCategories) { %>
+              <option value="<%=category%>"><%=category%></option>
+            <% } %>
+          </select>
+          <div class="invalid-feedback">Please select a category</div>
+        </div>
+        <div class="mb-3">
             <label for="image" class="form-label">Upload Listing Image</label>
              <input 
              id="image"
